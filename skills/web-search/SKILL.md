@@ -3,17 +3,23 @@ name: web-search
 description: Web and video search rules for Chinese content. Covers Tavily API, Bilibili, YouTube, and proxy-based search. 联网搜索规则：Tavily API、B站、YouTube 代理搜索。Use when the user asks to search for information online, look up videos, game reviews, tutorials, product evaluations, or any content that requires web access. Use for any factual query needing real-time data: exchange rates, weather, stock prices, tech specs, software versions, documentation, news, product comparisons, reviews. 当用户需要查视频、攻略、游戏资讯、产品评测、联网查信息、找资料、搜索、查汇率、查天气、查股价、查参数、查版本、查新闻、查评价、技术文档、新闻事件时使用。
 ---
 
-> ⚠️ **Before using this skill, you MUST configure your Tavily API key.**
+> ️ **Before using this skill, configure your Tavily API key.**
 >
-> 1. Go to https://tavily.com/ and sign up for a free API key
-> 2. Add `TAVILY_API_KEY` to your `.claude/.env` file:
->    ```
->    TAVILY_API_KEY=tvly-your-key-here
->    ```
-> 3. Restart Claude Code for the change to take effect
+> **Method 1 (recommended):** Edit your `Tavily.md` note:
+> ```markdown
+> [Tavily](https://www.tavily.com/)
+> **Account:** your@email.com
+> **Password:** your-password
+> **API Token:** tvly-your-key-here
+> ```
+> The skill will automatically read the `API Token` line from this note.
 >
-> Without this key, all Tavily search requests will fail with HTTP 401.
-> Bilibili and YouTube search can still work as fallbacks, but Tavily is the preferred source.
+> **Method 2:** Set environment variable `TAVILY_API_KEY` in `.claude/.env`:
+> ```
+> TAVILY_API_KEY=tvly-your-key-here
+> ```
+>
+> Get a key at https://tavily.com/
 
 
 # Web Search
@@ -68,7 +74,9 @@ User asks to find information / video content
 
 ## Tavily API Search (Preferred)
 
-**API Key**: Set via environment variable `TAVILY_API_KEY`. Obtain from https://tavily.com/
+**API Key resolution order:**
+1. Read from `Tavily.md` note → look for `**API Token:** xxx` line
+2. Fallback to `process.env.TAVILY_API_KEY`
 
 **Endpoint**: `POST https://api.tavily.com/search`
 
@@ -76,6 +84,23 @@ User asks to find information / video content
 ```bash
 node -e "
 const https = require('https');
+const fs = require('fs');
+const path = require('path');
+
+// Resolve API key: Tavily.md first, then env var
+let apiKey = process.env.TAVILY_API_KEY || '';
+try {
+  const notePath = path.join(process.cwd(), 'tunnel-config/Tavily.md');
+  const content = fs.readFileSync(notePath, 'utf8');
+  const match = content.match(/\\*\\*API Token:\\*\\*\\s*(.+)/);
+  if (match) apiKey = match[1].trim();
+} catch(e) {}
+
+if (!apiKey) {
+  console.log('ERROR: Tavily API key not found. Set TAVILY_API_KEY env var or add API Token to tunnel-config/Tavily.md');
+  process.exit(1);
+}
+
 const data = JSON.stringify({
   query: '搜索关键词',
   search_depth: 'basic',
@@ -86,7 +111,7 @@ const options = {
   path: '/search',
   method: 'POST',
   headers: {
-    'Authorization': 'Bearer ' + process.env.TAVILY_API_KEY,
+    'Authorization': 'Bearer ' + apiKey,
     'Content-Type': 'application/json'
   }
 };
