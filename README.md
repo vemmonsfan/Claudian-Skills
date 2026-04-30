@@ -9,7 +9,7 @@ A collection of Claude Code skills for Obsidian vault management and Chinese con
 git clone https://github.com/vemmonsfan/Claudian-Skills.git
 
 # Install a single skill
-cp -r Claudian-Skills/skills/web-search ~/.claude/skills/
+cp -r Claudian-Skills/skills/info-check ~/.claude/skills/
 
 # Or install all skills
 cp -r Claudian-Skills/skills/* ~/.claude/skills/
@@ -19,7 +19,7 @@ cp -r Claudian-Skills/skills/* ~/.claude/skills/
 
 ## Skills
 
-### web-search
+### info-check
 
 Web and video search rules for Chinese content.
 
@@ -28,7 +28,7 @@ Web and video search rules for Chinese content.
 - **YouTube** — proxy-based search
 - **Search result parsing** — alias disambiguation, conservative merge strategy
 
-See [`skills/web-search/SKILL.md`](skills/web-search/SKILL.md) for full details.
+See [`skills/info-check/SKILL.md`](skills/info-check/SKILL.md) for full details.
 
 ## Updating
 

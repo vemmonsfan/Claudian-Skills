@@ -1,5 +1,5 @@
 ---
-name: web-search
+name: info-check
 description: Web and video search rules for Chinese content. Covers Tavily API, Bilibili, YouTube, and proxy-based search. 联网搜索规则：Tavily API、B站、YouTube 代理搜索。Use when the user asks to search for information online, look up videos, game reviews, tutorials, product evaluations, or any content that requires web access. Use for any factual query needing real-time data: exchange rates, weather, stock prices, tech specs, software versions, documentation, news, product comparisons, reviews. 当用户需要查视频、攻略、游戏资讯、产品评测、联网查信息、找资料、搜索、查汇率、查天气、查股价、查参数、查版本、查新闻、查评价、技术文档、新闻事件时使用。
 ---
 
