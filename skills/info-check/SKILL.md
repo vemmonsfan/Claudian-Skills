@@ -74,9 +74,10 @@ User asks to find information / video content
 
 ## Tavily API Search (Preferred)
 
-**API Key resolution order:**
-1. Read from `Tavily.md` note → look for `**API Token:** xxx` line
-2. Fallback to `process.env.TAVILY_API_KEY`
+**API Key resolution order（多路径兼容）：**
+1. 环境变量 `TAVILY_API_KEY`（最可靠，不依赖 cwd）
+2. Vault 根目录 `tunnel-config/Tavily.md`（通过 env 变量或 cwd 上溯推算）
+3. 用户主目录 `~/.claude/Tavily.md`
 
 **Endpoint**: `POST https://api.tavily.com/search`
 
@@ -86,18 +87,66 @@ node -e "
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
-// Resolve API key: Tavily.md first, then env var
-let apiKey = process.env.TAVILY_API_KEY || '';
-try {
-  const notePath = path.join(process.cwd(), 'tunnel-config/Tavily.md');
-  const content = fs.readFileSync(notePath, 'utf8');
-  const match = content.match(/\\*\\*API Token:\\*\\*\\s*(.+)/);
-  if (match) apiKey = match[1].trim();
-} catch(e) {}
+// ===== Tavily API Key Resolution (Multi-Path) =====
+// 设计原因：sandbox 的 process.cwd() 可能不是 vault 根目录，导致单路径读取失败
+// 解决：按优先级尝试多个路径，任一成功即停止
+function resolveTavilyApiKey() {
+  // 1. 环境变量（最可靠，不依赖 cwd）
+  if (process.env.TAVILY_API_KEY) return process.env.TAVILY_API_KEY;
 
+  // 2. 通过 Claude 环境变量定位 vault 根目录
+  //    Claude Code 通常提供这些变量之一指向项目根
+  const vaultEnv = process.env.CLAUDE_PROJECT_DIR
+    || process.env.CLAUDE_WORKING_DIRECTORY
+    || process.env.WORKDIR
+    || '';
+  if (vaultEnv) {
+    try {
+      const notePath = path.join(vaultEnv, 'tunnel-config', 'Tavily.md');
+      const content = fs.readFileSync(notePath, 'utf8');
+      const match = content.match(/\\*\\*API Token:\\*\\*\\s*(.+)/);
+      if (match) return match[1].trim();
+    } catch(e) {}
+  }
+
+  // 3. 从 cwd 上溯查找（适合 cwd 在 vault 子目录的场景）
+  //    最多上溯 5 级，寻找包含 tunnel-config/ 的目录
+  try {
+    let dir = process.cwd();
+    for (let i = 0; i < 5; i++) {
+      const candidate = path.join(dir, 'tunnel-config', 'Tavily.md');
+      if (fs.existsSync(candidate)) {
+        const content = fs.readFileSync(candidate, 'utf8');
+        const match = content.match(/\\*\\*API Token:\\*\\*\\s*(.+)/);
+        if (match) return match[1].trim();
+      }
+      const parent = path.dirname(dir);
+      if (parent === dir) break; // 已到根目录
+      dir = parent;
+    }
+  } catch(e) {}
+
+  // 4. 用户主目录
+  try {
+    const homePath = path.join(os.homedir(), '.claude', 'Tavily.md');
+    const content = fs.readFileSync(homePath, 'utf8');
+    const match = content.match(/\\*\\*API Token:\\*\\*\\s*(.+)/);
+    if (match) return match[1].trim();
+  } catch(e) {}
+
+  return '';
+}
+
+const apiKey = resolveTavilyApiKey();
 if (!apiKey) {
-  console.log('ERROR: Tavily API key not found. Set TAVILY_API_KEY env var or add API Token to tunnel-config/Tavily.md');
+  console.log('ERROR: Tavily API key not found. Tried:');
+  console.log('  1. Environment variable TAVILY_API_KEY');
+  console.log('  2. VAULT/tunnel-config/Tavily.md (via CLAUDE_PROJECT_DIR)');
+  console.log('  3. CWD-upward search for tunnel-config/Tavily.md');
+  console.log('  4. ~/.claude/Tavily.md');
+  console.log('Set one of the above to fix.');
   process.exit(1);
 }
 
