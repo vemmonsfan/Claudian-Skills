@@ -1,6 +1,6 @@
 # Claudian Skills
 
-A collection of Claude Code skills for Obsidian vault management, Chinese content web search, and collaborative writing.
+A collection of Claude Code skills for Obsidian vault management, Chinese content web search, collaborative writing, and frontend design.
 
 ## Installation
 
@@ -29,6 +29,19 @@ Web and video search rules for Chinese content.
 - **Search result parsing** — alias disambiguation, conservative merge strategy
 
 See [`skills/info-check/SKILL.md`](skills/info-check/SKILL.md) for full details.
+
+### impeccable
+
+Production-grade frontend interface design and iteration. Based on Anthropic's frontend-design skill.
+
+- **Commands**: `craft`, `shape`, `critique`, `audit`, `polish`, `bolder`, `quieter`, `distill`, `harden`, `animate`, `colorize`, `typeset`, `layout`, `delight`, `overdrive`, `clarify`, `adapt`, `optimize`, `live`
+- **2 registers**: brand (landing pages, campaigns, portfolios) and product (dashboards, tools, app UI)
+- **Design laws**: OKLCH color, scene-driven theme selection, typography hierarchy, fluid layout, purposeful motion
+- **Absolute bans**: side-stripe borders, gradient text, glassmorphism, hero-metric templates, identical card grids
+- **Chinese triggers**: 设计UI, 做页面, 做前端, 做界面, 展示界面, 宣讲, 演示, 汇报展示, 创建...界面
+- **Prep-step aware**: triggers even with "先读笔记, 然后做界面" workflows
+
+See [`skills/impeccable/SKILL.md`](skills/impeccable/SKILL.md) for full details.
 
 ### writing-master
 
