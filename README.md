@@ -55,6 +55,18 @@ Vibe Writing workflow — 4-stage collaborative writing pipeline (Learning → S
 
 See [`skills/writing-master/SKILL.md`](skills/writing-master/SKILL.md) for full details.
 
+### officecli
+
+Create, read, edit, and analyze Office documents (.docx, .xlsx, .pptx) using OfficeCLI CLI — no Office installation needed.
+
+- **Excel**: cell operations, formulas, pivot tables, charts, conditional formatting, CSV import, sorting, data validation
+- **Word**: paragraphs, headings, text formatting, find & replace, template merge
+- **PowerPoint**: slides, shapes, text positioning
+- **Advanced**: batch JSON operations, HTML export, live preview (`watch`), document validation
+- **Chinese triggers**: 表格, 文档, 幻灯片, 图表, 数据透视表, 报表生成, CSV导入
+
+See [`skills/officecli/SKILL.md`](skills/officecli/SKILL.md) for full details.
+
 ### mineru-document-explorer
 
 MinerU-based document search and knowledge base management via qmd CLI.
