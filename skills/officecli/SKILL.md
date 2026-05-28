@@ -12,21 +12,21 @@ AI-friendly CLI for .docx, .xlsx, .pptx. Single binary, no Office installation n
 **Every `officecli` command MUST include these two exports first**, otherwise PATH won't resolve and internal paths (`/Sheet1/A1`) will be mangled by MSYS2:
 
 ```bash
-export PATH="$PATH:/c/Users/<YOUR_USERNAME>/AppData/Local/OfficeCLI"
+export PATH="$PATH:$HOME/AppData/Local/OfficeCLI"
 export MSYS2_ARG_CONV_EXCL="*"
 ```
 
 Chain with `&&` for multi-step operations. Example:
 ```bash
-export PATH="$PATH:/c/Users/SPCUS0027/AppData/Local/OfficeCLI" && export MSYS2_ARG_CONV_EXCL="*" && officecli create demo.xlsx && officecli set demo.xlsx "/Sheet1/A1" --prop value="Hello"
+export PATH="$PATH:$HOME/AppData/Local/OfficeCLI" && export MSYS2_ARG_CONV_EXCL="*" && officecli create demo.xlsx && officecli set demo.xlsx "/Sheet1/A1" --prop value="Hello"
 ```
 
 Use `OFFICECLI_NO_AUTO_RESIDENT=1` prefix for single-shot commands to avoid file-lock conflicts:
 ```bash
-export PATH="$PATH:/c/Users/SPCUS0027/AppData/Local/OfficeCLI" && export MSYS2_ARG_CONV_EXCL="*" && OFFICECLI_NO_AUTO_RESIDENT=1 officecli get demo.xlsx "/Sheet1/A1" --json
+export PATH="$PATH:$HOME/AppData/Local/OfficeCLI" && export MSYS2_ARG_CONV_EXCL="*" && OFFICECLI_NO_AUTO_RESIDENT=1 officecli get demo.xlsx "/Sheet1/A1" --json
 ```
 
-Verify: `export PATH="$PATH:/c/Users/SPCUS0027/AppData/Local/OfficeCLI" && officecli --version`
+Verify: `export PATH="$PATH:$HOME/AppData/Local/OfficeCLI" && officecli --version`
 
 ## When to Activate
 
