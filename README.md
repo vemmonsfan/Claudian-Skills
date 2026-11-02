@@ -73,6 +73,31 @@ MinerU-based document search and knowledge base management via qmd CLI.
 
 See [`skills/mineru-document-explorer/SKILL.md`](skills/mineru-document-explorer/SKILL.md) for full details.
 
+### sounds-sfx
+
+Find and download free sound effects from Mixkit, Kenney, Freesound, and Pixabay.
+
+- **Sources**: Mixkit (general, WAV) → Pixabay (large catalog, MP3) → Kenney (UI/game packs) → Freesound (rare foley, MP3)
+- **Parallel downloads** with a local search index for result keys
+- **License-aware**: CC0 is free; BY requires credit; BY-NC is flagged for commercial use
+- **Audition links**: `--urls` adds preview links so users can listen before downloading
+- **Chinese triggers**: 音效, 拟音, SFX, 找个音效, 加音效
+
+See [`skills/sounds-sfx/SKILL.md`](skills/sounds-sfx/SKILL.md) for full details.
+
+### motion-showreel
+
+Code-rendered motion videos — logo stings, kinetic typography, product teasers, UI motion demos, and chapter-based films up to 20 minutes — delivered as MP4 plus editable source.
+
+- **Pipeline**: deterministic `render(t)` page → frame capture → ffmpeg
+- **40-style library**: ink wash, CRT/VHS, isometric infographic, paper cut, glitch, liquid shader, and more
+- **Audio**: independent music/SFX sources, user narration or TTS (Gemini / MiniMax) from a user-supplied script
+- **Editor workspace**: preview first; export only after the user approves
+- **Requirements**: Node.js, ffmpeg, and Playwright browsers (`scripts/setup.sh`)
+- **Chinese triggers**: 做动效视频, 制作片头, 动态排版, 音画同步, 作品集视频
+
+See [`skills/motion-showreel/SKILL.md`](skills/motion-showreel/SKILL.md) for full details.
+
 ## Updating
 
 ```bash
@@ -85,3 +110,7 @@ Then re-copy updated skills to `~/.claude/skills/`.
 ## License
 
 MIT
+
+## Credits
+
+`motion-showreel` is adapted from [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) (MIT License). Showcase images are loaded from that repository.
